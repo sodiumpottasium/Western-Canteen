@@ -25,7 +25,7 @@ function DishCard({ id, name, price, img, inStock = true, popular = false, onAdd
                 </button>
                 <button
                     disabled={!inStock}
-                    onClick={() => onAdd({ id, name, price })}
+                    onClick={() => onAdd({ id, name, price, img })}
                 >
                     {inStock ? "Order" : "Sold Out"}
                 </button>

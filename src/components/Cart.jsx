@@ -21,7 +21,16 @@ function Cart({ cart, removeFromCart, increaseQuantity, decreaseQuantity }) {
       <ul className="list">
         {cart.map((item) => (
           <li key={item.cartId}>
-            <span>{item.name} - {formatRiel(item.price)} Riel</span>
+            <div className="cart-item-info">
+              {item.img && (
+                <img
+                  className="cart-item-image"
+                  src={item.img}
+                  alt={item.name}
+                />
+              )}
+              <span>{item.name} - {formatRiel(item.price)} Riel</span>
+            </div>
             <div className="cart-item-actions">
               <div className="quantity-controls" aria-label={`Quantity for ${item.name}`}>
                 <button
