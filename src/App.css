@@ -1,0 +1,162 @@
+
+body {
+  background: #181411;
+  color: #f5eee6;
+}
+
+.menu {
+  max-width: 1120px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.menu h1 {
+  text-align: center;
+  color: hsl(0, 0%, 0%);
+  font-size: 48px;
+  margin-bottom: 30px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.menu-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+
+.menu-layout > div:last-child {
+  position: sticky;
+  top: 20px;
+  padding: 20px;
+  background: #29221c;
+  border: 1px solid #44372b;
+  border-radius: 15px;
+}
+
+.menu-layout .list {
+  list-style: none;
+  padding: 0;
+}
+
+.menu-layout .list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.menu-layout .remove {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 8px;
+  background: #7f1d1d;
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+}
+
+.free {
+  color: #4ade80;
+  font-weight: bold;
+}
+
+.empty {
+  color: #b8ad9f;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: #29221c;
+  border: 1px solid #44372b;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px #0005;
+}
+
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card h3 {
+  margin: 15px 20px 5px;
+  color: #fff4e5;
+}
+
+.card p {
+  margin: 5px 20px;
+  color: #f59e0b;
+  font-weight: bold;
+}
+
+/* Status labels */
+.status {
+  margin: 10px 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.popular {
+  color: #f59e0b;
+}
+
+.in-stock {
+  color: #4ade80;
+}
+
+.sold-out {
+  color: #f87171;
+}
+
+/* Order button */
+.card button {
+  margin: auto 20px 20px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #d97706;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.card button:hover {
+  background: #b45309;
+}
+
+.card button:disabled {
+  background: #51483f;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .menu-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-layout > div:last-child {
+    position: static;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+}
