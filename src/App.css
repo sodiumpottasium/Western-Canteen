@@ -317,7 +317,7 @@ body {
 }
 
 .cart-page {
-  max-width: 980px;
+  max-width: 1040px;
 }
 
 .cart-page > h1 {
@@ -326,28 +326,28 @@ body {
 }
 
 .cart-page > div {
-  min-height: 360px;
-  padding: 32px 36px;
+  min-height: 380px;
+  padding: 36px 40px;
   border: 1px solid #44372b;
   border-radius: 15px;
   background: #29221c;
 }
 
 .cart-page .list li {
-  min-height: 88px;
+  min-height: 96px;
   margin-bottom: 20px;
   font-size: 17px;
 }
 
 .cart-item-image {
-  width: 88px;
-  height: 88px;
+  width: 96px;
+  height: 96px;
 }
 
 .quantity-button {
-  width: 36px;
-  height: 36px;
-  font-size: 18px;
+  width: 38px;
+  height: 38px;
+  font-size: 19px;
 }
 
 .quantity-value {
