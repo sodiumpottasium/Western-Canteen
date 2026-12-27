@@ -1,5 +1,5 @@
-function Cart({ cart, removeFromCart }) {
-  const total = cart.reduce((sum, item) => sum + item.price, 0);
+function Cart({ cart, removeFromCart, increaseQuantity, decreaseQuantity }) {
+  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   const formatRiel = (amount) => amount.toLocaleString("en-US");
  
   // if statement: empty cart
@@ -12,20 +12,41 @@ function Cart({ cart, removeFromCart }) {
     );
   }
  
+  const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+
   return (
     <div>
-      <h2>My Cart ({cart.length})</h2>
+      <h2>My Cart ({itemCount})</h2>
  
       <ul className="list">
         {cart.map((item) => (
           <li key={item.cartId}>
             <span>{item.name} - {formatRiel(item.price)} Riel</span>
-            <button
-              className="remove"
-              onClick={() => removeFromCart(item.cartId)}
-            >
-              Remove
-            </button>
+            <div className="cart-item-actions">
+              <div className="quantity-controls" aria-label={`Quantity for ${item.name}`}>
+                <button
+                  className="quantity-button"
+                  onClick={() => decreaseQuantity(item.cartId)}
+                  aria-label={`Decrease ${item.name} quantity`}
+                >
+                  -
+                </button>
+                <span className="quantity-value">{item.quantity}</span>
+                <button
+                  className="quantity-button"
+                  onClick={() => increaseQuantity(item.cartId)}
+                  aria-label={`Increase ${item.name} quantity`}
+                >
+                  +
+                </button>
+              </div>
+              <button
+                className="remove"
+                onClick={() => removeFromCart(item.cartId)}
+              >
+                Remove
+              </button>
+            </div>
           </li>
         ))}
       </ul>

@@ -1,9 +1,11 @@
-function DishCard({ id, name, price, img, inStock = true, popular = false, onAdd }) {
+function DishCard({ id, name, price, img, inStock = true, popular = false, onAdd, onView }) {
     return (
         <div className="card">
             <h3>{name}</h3>
             <p>{price} Riel</p>
-            <img src={img} alt={name} />
+            <button className="image-button" onClick={onView} aria-label={`View ${name} details`}>
+                <img src={img} alt={name} />
+            </button>
 
             
             {popular && (
@@ -17,12 +19,17 @@ function DishCard({ id, name, price, img, inStock = true, popular = false, onAdd
                 {inStock ? "In Stock" : "Sold Out"}
             </span>
 
-            <button
-                disabled={!inStock}
-                onClick={() => onAdd({ id, name, price })}
-            >
-                {inStock ? "Order" : "Sold Out"}
-            </button>
+            <div className="card-actions">
+                <button className="view-button" onClick={onView}>
+                    View Details
+                </button>
+                <button
+                    disabled={!inStock}
+                    onClick={() => onAdd({ id, name, price })}
+                >
+                    {inStock ? "Order" : "Sold Out"}
+                </button>
+            </div>
         </div>
     );
 }
